@@ -1,5 +1,9 @@
 # 제조 현장 문서 도우미
 
+**[체험판 열기](https://uxdbea.com/factory-doc-assistant/)** (설치 없이 브라우저에서 바로 열립니다)
+
+체험판의 한계: 예시 질문은 저장된 Gemini 실행 결과이고, 직접 입력한 질문은 AI 없이 문서 검색만 하므로 일상어를 자주 놓칩니다.
+
 작업표준서, 설비매뉴얼, 불량대응절차서에서 **최신 개정의 조항**을 찾아 근거와 함께 답하는 도구입니다. 문서에 없으면 "등록된 문서에서 찾지 못했습니다"라고 답합니다.
 
 > 포트폴리오용 프로젝트입니다. 고객사 늘봄오토파츠는 **가상 회사**이고 문서와 불량 이력은 **합성 데이터**입니다. 실제 고객에게 납품하거나 현장에서 쓴 적이 없습니다. AI 코딩 도구(Claude Code)로 만들었습니다.
@@ -98,6 +102,16 @@ export TEST_DATABASE_URL=postgresql://factory:$POSTGRES_PASSWORD@localhost:5432/
 cd backend && python -m pytest
 ```
 
+### 체험판
+
+`web/demo`는 오프라인 모드의 규칙을 브라우저로 옮긴 것입니다. 서버를 부르지 않습니다. main에 올리면 [GitHub Actions](.github/workflows/pages.yml)가 백엔드의 답 371개와 대조한 뒤 배포합니다.
+
+```bash
+cd web && npm ci && npm run test:demo && npm run build:demo
+```
+
+문서나 검색 규칙을 바꾸면 `scripts/export_demo.py`와 `scripts/record_demo_parity.py`로 자료와 대조 기준을 다시 만듭니다.
+
 ## 기능별 코드 위치
 
 | 기능 | 이 저장소에서 볼 곳 |
@@ -130,7 +144,7 @@ cd backend && python -m pytest
 
 ```
 backend/  FastAPI, 색인, 검색, 테스트      cli/    TypeScript CLI, 평가 실행기
-web/      React 화면, nginx 설정           data/   합성 문서 8개, 불량 이력
+web/      React 화면, 체험판, nginx 설정           data/   합성 문서 8개, 불량 이력
 eval/     문항과 결과                      scripts/ DB 준비, 백업, 복원, 이미지 묶음
 docs/     문제정의서, 검수표, 운영안내서, 문제해결기록, n8n 모델 연결
 ```
