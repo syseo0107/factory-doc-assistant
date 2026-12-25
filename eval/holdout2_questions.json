@@ -1,0 +1,21 @@
+{
+  "note": "동의어 목록을 모르는 별도 AI 에이전트가 문서만 보고 일상어로 쓴 확인용 문항 16개. 목록을 확정한 뒤 한 번만 돌렸고, 결과를 보고 코드를 바꾸지 않았다.",
+  "questions": [
+    {"id": "G1", "type": "정상", "question": "맨 처음 뽑은 물건은 몇 개나 봐야 본격적으로 돌릴 수 있어요?", "expect": {"status": "answered", "doc_no": "WS-101", "clause_no": "3.2", "include": ["3개"]}},
+    {"id": "G2", "type": "정상", "question": "매일 쓰는 작업 일지는 몇 년 동안 안 버리고 갖고 있어야 해요?", "expect": {"status": "answered", "doc_no": "WS-101", "clause_no": "4", "include": ["3년"]}},
+    {"id": "G3", "type": "정상", "question": "조였다가 도로 뺀 나사 그냥 또 써도 되나요?", "expect": {"status": "answered", "doc_no": "WS-102", "clause_no": "4", "include": ["재사용하지 않는다"]}},
+    {"id": "G4", "type": "정상", "question": "나사 조이는 렌치는 얼마 만에 한 번씩 맞는지 검사받아야 해요?", "expect": {"status": "answered", "doc_no": "WS-102", "clause_no": "2.1", "include": ["6개월"]}},
+    {"id": "G5", "type": "정상", "question": "녹 안 슬게 기름 발라서 싸둔 거 며칠까지 놔둬도 돼요?", "expect": {"status": "answered", "doc_no": "WS-103", "clause_no": "3.2", "include": ["60일"]}},
+    {"id": "G6", "type": "정상", "question": "씻을 때 바구니 하나에 몇 개까지 넣을 수 있어요?", "expect": {"status": "answered", "doc_no": "WS-103", "clause_no": "2.2", "include": ["80개"]}},
+    {"id": "G7", "type": "정상", "question": "프레스 기름이 너무 뜨겁다고 경고가 떴는데 어디부터 봐야 돼요?", "expect": {"status": "answered", "doc_no": "EM-201", "clause_no": "3.2", "include": ["라디에이터"]}},
+    {"id": "G8", "type": "정상", "question": "프레스에 기름 걸러주는 거 몇 시간 돌리면 새 걸로 갈아요?", "expect": {"status": "answered", "doc_no": "EM-201", "clause_no": "2.2", "include": ["500시간"]}},
+    {"id": "G9", "type": "정상", "question": "선반에서 나온 쇠 부스러기는 얼마나 자주 치워야 해요?", "expect": {"status": "answered", "doc_no": "EM-202", "clause_no": "2.2", "include": ["4시간"]}},
+    {"id": "G10", "type": "정상", "question": "똑같은 불량이 줄줄이 나오는데 몇 개째면 작업을 세워야 해요?", "expect": {"status": "answered", "doc_no": "DP-301", "clause_no": "2.2", "include": ["연속 3개"]}},
+    {"id": "G11", "type": "정상", "question": "겉에 흠집 난 건 얼마나 길면 못 쓰는 걸로 쳐요?", "expect": {"status": "answered", "doc_no": "QC-401", "clause_no": "4", "include": ["3 mm"]}},
+    {"id": "G12", "type": "정상", "question": "만든 물건 크기 재보는 건 몇 시간에 한 번씩 해요?", "expect": {"status": "answered", "doc_no": "QC-401", "clause_no": "3", "include": ["2시간마다"]}},
+    {"id": "G13", "type": "문서에 없음", "question": "밤에 일하면 수당이 얼마나 더 붙어요?", "expect": {"status": "not_found"}},
+    {"id": "G14", "type": "문서에 없음", "question": "작업화 밑창이 다 닳았는데 새 건 어디서 받아요?", "expect": {"status": "not_found"}},
+    {"id": "G15", "type": "문서에 없음", "question": "지게차 배터리는 몇 시간 꽂아놔야 꽉 차요?", "expect": {"status": "not_found"}},
+    {"id": "G16", "type": "문서에 없음", "question": "다 만든 부싱은 납품할 때 한 상자에 몇 개씩 담아요?", "expect": {"status": "not_found"}}
+  ]
+}

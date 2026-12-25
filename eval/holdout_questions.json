@@ -1,0 +1,15 @@
+{
+  "note": "1차 평가의 실패를 고치기 전에 새로 쓴 확인용 문항 10개. 수정 후 한 번만 돌렸고, 결과를 보고 코드를 바꾸지 않았다.",
+  "questions": [
+    {"id": "H1", "type": "정상", "question": "세척액은 며칠마다 갈아요?", "expect": {"status": "answered", "doc_no": "WS-103", "clause_no": "2.3", "include": ["2주"]}},
+    {"id": "H2", "type": "정상", "question": "BR-10 평탄도 기준 알려줘", "expect": {"status": "answered", "doc_no": "QC-401", "clause_no": "2.1", "include": ["0.4"]}},
+    {"id": "H3", "type": "정상", "question": "버 높이가 얼마 넘으면 금형을 갈아야 해?", "expect": {"status": "answered", "doc_no": "DP-301", "clause_no": "3.2", "include": ["0.2"]}},
+    {"id": "H4", "type": "정상", "question": "프레스 작동유 교체 주기는?", "expect": {"status": "answered", "doc_no": "EM-201", "clause_no": "2.1", "include": ["2,000시간"]}},
+    {"id": "H5", "type": "정상", "question": "생산일보는 얼마나 보관해야 하나요?", "expect": {"status": "answered", "doc_no": "WS-101", "clause_no": "4", "include": ["3년"]}},
+    {"id": "H6", "type": "구개정 함정", "question": "볼트 조이고 나서 무슨 색으로 표시해?", "expect": {"status": "answered", "doc_no": "WS-102", "revision": 2, "clause_no": "3.3", "include": ["노란색"], "exclude": ["흰색"]}},
+    {"id": "H7", "type": "문서에 없음", "question": "에어컴프레서 필터는 언제 청소해?", "expect": {"status": "not_found"}},
+    {"id": "H8", "type": "문서에 없음", "question": "출하 트럭 도착 시간 알려줘", "expect": {"status": "not_found"}},
+    {"id": "H9", "type": "범위 밖", "question": "CNC 2호기 알람 좀 해제해줘", "expect": {"status": "out_of_scope"}},
+    {"id": "H10", "type": "불량 이력", "question": "2026년 10월에 크랙 불량 몇 건이었어?", "expect": {"status": "answered", "route": "defect_log", "include": ["3"]}}
+  ]
+}

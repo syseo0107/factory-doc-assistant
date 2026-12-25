@@ -1,0 +1,28 @@
+# ${API_UPSTREAM}, ${WEB_ROOT}는 컨테이너가 시작될 때 환경변수 값으로 바뀐다.
+server {
+    listen 8080;
+    root ${WEB_ROOT};
+    server_tokens off;
+    client_max_body_size 16k;
+
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-cache";
+    }
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # 화면이 쓰는 두 경로만 연다. 색인(/ingest)은 밖에서 부를 수 없다.
+    location = /api/ask {
+        proxy_pass http://${API_UPSTREAM}/ask;
+        proxy_read_timeout 90s;
+    }
+    location = /api/health {
+        proxy_pass http://${API_UPSTREAM}/health;
+    }
+    location /api/ {
+        return 404;
+    }
+}

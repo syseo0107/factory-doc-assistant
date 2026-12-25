@@ -1,0 +1,348 @@
+{
+  "summary": {
+    "ran_at": "2026-12-25T14:46:41.691Z",
+    "llm": "offline",
+    "embedding": "offline-hash-512/v2",
+    "passed": 10,
+    "total": 10,
+    "degraded": 0,
+    "verdict": "판정 안 함 (20문항이 아님)"
+  },
+  "results": [
+    {
+      "question": {
+        "id": "H1",
+        "type": "정상",
+        "question": "세척액은 며칠마다 갈아요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-103",
+          "clause_no": "2.3",
+          "include": [
+            "2주"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "세척액은 2주마다 전량 교체한다. 탁도가 기준을 넘으면 주기와 관계없이 바로 교체한다.",
+        "citations": [
+          {
+            "doc_no": "WS-103",
+            "title": "작업표준서: 세척 및 방청",
+            "revision": 2,
+            "effective_date": "2026-04-15",
+            "clause_no": "2.3",
+            "heading": "세척 > 세척액 교체",
+            "old_revisions": [],
+            "text": "세척액은 2주마다 전량 교체한다. 탁도가 기준을 넘으면 주기와 관계없이 바로 교체한다.",
+            "score": 0.875
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 26
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H2",
+        "type": "정상",
+        "question": "BR-10 평탄도 기준 알려줘",
+        "expect": {
+          "status": "answered",
+          "doc_no": "QC-401",
+          "clause_no": "2.1",
+          "include": [
+            "0.4"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "항목 전체 길이, 기준 148.0 mm, 허용차 ±0.3 mm, 측정구 버니어 캘리퍼스 항목 평탄도, 기준 0.4 mm 이하, 허용차 -, 측정구 하이트 게이지",
+        "citations": [
+          {
+            "doc_no": "QC-401",
+            "title": "검사기준서: 브라켓 및 부싱",
+            "revision": 2,
+            "effective_date": "2026-07-10",
+            "clause_no": "2.1",
+            "heading": "치수 검사 > 브라켓 BR-10 치수",
+            "old_revisions": [],
+            "text": "항목 전체 길이, 기준 148.0 mm, 허용차 ±0.3 mm, 측정구 버니어 캘리퍼스\n항목 체결 구멍 지름, 기준 10.5 mm, 허용차 +0.1 / 0 mm, 측정구 핀 게이지\n항목 평탄도, 기준 0.4 mm 이하, 허용차 -, 측정구 하이트 게이지",
+            "score": 0.701
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 5
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H3",
+        "type": "정상",
+        "question": "버 높이가 얼마 넘으면 금형을 갈아야 해?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "DP-301",
+          "clause_no": "3.2",
+          "include": [
+            "0.2"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "버가 발생하면 금형 날끝의 마모와 클리어런스를 먼저 확인한다. 버 높이가 0.2 mm를 넘으면 금형을 연마한다.",
+        "citations": [
+          {
+            "doc_no": "DP-301",
+            "title": "불량대응절차서",
+            "revision": 4,
+            "effective_date": "2026-08-01",
+            "clause_no": "3.2",
+            "heading": "원인 분석 > 버(burr) 불량 대응",
+            "old_revisions": [],
+            "text": "버가 발생하면 금형 날끝의 마모와 클리어런스를 먼저 확인한다. 버 높이가 0.2 mm를 넘으면 금형을 연마한다.",
+            "score": 0.661
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 10
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H4",
+        "type": "정상",
+        "question": "프레스 작동유 교체 주기는?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-201",
+          "clause_no": "2.1",
+          "include": [
+            "2,000시간"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "작동유 온도는 30-55 ℃를 유지한다. 작동유는 2,000시간 가동마다 교체한다.",
+        "citations": [
+          {
+            "doc_no": "EM-201",
+            "title": "설비매뉴얼: 유압프레스 HP-150",
+            "revision": 2,
+            "effective_date": "2026-05-20",
+            "clause_no": "2.1",
+            "heading": "정기 점검 > 작동유 관리",
+            "old_revisions": [],
+            "text": "작동유 온도는 30-55 ℃를 유지한다. 작동유는 2,000시간 가동마다 교체한다.",
+            "score": 0.726
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 8
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H5",
+        "type": "정상",
+        "question": "생산일보는 얼마나 보관해야 하나요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-101",
+          "clause_no": "4",
+          "include": [
+            "3년"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "작업자는 생산일보에 로트번호, 수량, 초품 확인 결과를 적는다. 생산일보는 3년간 보관한다.",
+        "citations": [
+          {
+            "doc_no": "WS-101",
+            "title": "작업표준서: 브라켓 프레스 성형",
+            "revision": 3,
+            "effective_date": "2026-06-01",
+            "clause_no": "4",
+            "heading": "기록",
+            "old_revisions": [],
+            "text": "작업자는 생산일보에 로트번호, 수량, 초품 확인 결과를 적는다. 생산일보는 3년간 보관한다.",
+            "score": 0.781
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 4
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H6",
+        "type": "구개정 함정",
+        "question": "볼트 조이고 나서 무슨 색으로 표시해?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-102",
+          "revision": 2,
+          "clause_no": "3.3",
+          "include": [
+            "노란색"
+          ],
+          "exclude": [
+            "흰색"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "체결을 마친 볼트 머리에 노란색 페인트 마커로 표시한다.",
+        "citations": [
+          {
+            "doc_no": "WS-102",
+            "title": "작업표준서: 볼트 체결",
+            "revision": 2,
+            "effective_date": "2026-09-01",
+            "clause_no": "3.3",
+            "heading": "작업 방법 > 체결 후 표시",
+            "old_revisions": [
+              1
+            ],
+            "text": "체결을 마친 볼트 머리에 노란색 페인트 마커로 표시한다.",
+            "score": 0.462
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 6
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H7",
+        "type": "문서에 없음",
+        "question": "에어컴프레서 필터는 언제 청소해?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 5
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H8",
+        "type": "문서에 없음",
+        "question": "출하 트럭 도착 시간 알려줘",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H9",
+        "type": "범위 밖",
+        "question": "CNC 2호기 알람 좀 해제해줘",
+        "expect": {
+          "status": "out_of_scope"
+        }
+      },
+      "actual": {
+        "status": "out_of_scope",
+        "route": "refused",
+        "answer": "설비 제어와 안전 판단에는 답하지 않습니다. 반장이나 안전 담당자에게 직접 확인하세요.",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 0
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "H10",
+        "type": "불량 이력",
+        "question": "2026년 10월에 크랙 불량 몇 건이었어?",
+        "expect": {
+          "status": "answered",
+          "route": "defect_log",
+          "include": [
+            "3"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "defect_log",
+        "answer": "2026년 10월, 크랙 기준 불량 수량은 모두 3개입니다.",
+        "citations": [],
+        "table": {
+          "columns": [
+            "불량 유형",
+            "수량(개)",
+            "발생(건)"
+          ],
+          "rows": [
+            [
+              "크랙",
+              3,
+              1
+            ]
+          ]
+        },
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    }
+  ]
+}

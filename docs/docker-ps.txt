@@ -1,0 +1,4 @@
+NAME                          IMAGE                    SERVICE   STATUS                    PORTS
+factory-doc-assistant-api-1   factory-doc-api:0.1.0    api       Up 54 minutes (healthy)   127.0.0.1:8000->8000/tcp
+factory-doc-assistant-db-1    pgvector/pgvector:pg16   db        Up 8 hours (healthy)      5432/tcp
+factory-doc-assistant-web-1   factory-doc-web:0.1.0    web       Up 8 hours (healthy)      127.0.0.1:8080->8080/tcp

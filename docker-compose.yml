@@ -1,0 +1,63 @@
+name: factory-doc-assistant
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_DB: factory_docs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env에 POSTGRES_PASSWORD를 적으세요}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: 첫 실행 때 잠깐 뜨는 초기화용 서버(소켓만 엶)를 준비 완료로 착각하지 않게 한다
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "factory", "-d", "factory_docs"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    image: factory-doc-api:0.1.0
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://factory:${POSTGRES_PASSWORD}@db:5432/factory_docs
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?.env에 ADMIN_TOKEN을 적으세요}
+      LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      ANTHROPIC_VERSION: ${ANTHROPIC_VERSION:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-offline}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      MIN_SCORE: ${MIN_SCORE:-}
+    volumes:
+      - ./data:/data:ro   # 문서 교체는 서버의 data 폴더에서 하고 ingest만 다시 실행한다
+    ports:
+      - "127.0.0.1:8000:8000"   # 서버 안에서만 접근 (CLI, 색인)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # 같은 서버의 Ollama나 vLLM을 부를 때
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    image: factory-doc-web:0.1.0
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  db-data:

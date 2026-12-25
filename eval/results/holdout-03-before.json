@@ -1,0 +1,469 @@
+{
+  "summary": {
+    "ran_at": "2026-12-25T14:53:27.152Z",
+    "llm": "offline",
+    "embedding": "offline-hash-512/v2",
+    "passed": 4,
+    "total": 16,
+    "degraded": 0,
+    "verdict": "판정 안 함 (20문항이 아님)"
+  },
+  "results": [
+    {
+      "question": {
+        "id": "K1",
+        "type": "정상",
+        "question": "코일 받았는데 붙어 있는 종이가 찢어져서 글씨가 안 보여요. 이거 누구한테 넘겨요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-101",
+          "clause_no": "2.1",
+          "include": [
+            "자재 담당자"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 71
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: WS-101 기대, 실제 없음",
+        "clause_no: 2.1 기대, 실제 없음",
+        "답에 \"자재 담당자\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K2",
+        "type": "정상",
+        "question": "브라켓 찍을 때 기름칠은 몇 번 찍고 한 번씩 해 줘요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-101",
+          "clause_no": "3.3",
+          "include": [
+            "50타"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: WS-101 기대, 실제 없음",
+        "clause_no: 3.3 기대, 실제 없음",
+        "답에 \"50타\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K3",
+        "type": "정상",
+        "question": "볼트 네 개 조일 때 어떤 차례로 돌아가면서 조여야 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-102",
+          "clause_no": "3.1",
+          "include": [
+            "대각선"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: WS-102 기대, 실제 없음",
+        "clause_no: 3.1 기대, 실제 없음",
+        "답에 \"대각선\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K4",
+        "type": "정상",
+        "question": "제품 씻는 물은 몇 도로 맞춰 놔야 돼요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-103",
+          "clause_no": "2.1",
+          "include": [
+            "55"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: WS-103 기대, 실제 없음",
+        "clause_no: 2.1 기대, 실제 없음",
+        "답에 \"55\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K5",
+        "type": "정상",
+        "question": "씻고 나온 물건은 뜨거운 바람으로 몇 분이나 말려요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-103",
+          "clause_no": "3.1",
+          "include": [
+            "10분"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: WS-103 기대, 실제 없음",
+        "clause_no: 3.1 기대, 실제 없음",
+        "답에 \"10분\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K6",
+        "type": "정상",
+        "question": "프레스 기계에 들어가는 기름은 얼마나 돌리고 나서 새 걸로 갈아요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-201",
+          "clause_no": "2.1",
+          "include": [
+            "2,000시간"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: EM-201 기대, 실제 없음",
+        "clause_no: 2.1 기대, 실제 없음",
+        "답에 \"2,000시간\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K7",
+        "type": "정상",
+        "question": "프레스 화면에 E-04라고 떴는데 어디부터 들여다봐야 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-201",
+          "clause_no": "3.1",
+          "include": [
+            "센서"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 4
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: EM-201 기대, 실제 없음",
+        "clause_no: 3.1 기대, 실제 없음",
+        "답에 \"센서\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K8",
+        "type": "정상",
+        "question": "선반 날을 새 걸로 갈아 끼웠는데 그다음에 뭘 해야 돼요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-202",
+          "clause_no": "3.2",
+          "include": [
+            "보정값"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: EM-202 기대, 실제 없음",
+        "clause_no: 3.2 기대, 실제 없음",
+        "답에 \"보정값\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K9",
+        "type": "정상",
+        "question": "선반에서 깎을 때 뿌리는 물이 모자란다고 경고가 떴어요. 어떻게 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-202",
+          "clause_no": "4.2",
+          "include": [
+            "보충"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 4
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: EM-202 기대, 실제 없음",
+        "clause_no: 4.2 기대, 실제 없음",
+        "답에 \"보충\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K10",
+        "type": "정상",
+        "question": "일하다가 불량 하나 나왔는데 이거 어디다 따로 담아 놔요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "DP-301",
+          "clause_no": "2.1",
+          "include": [
+            "적색 상자"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: DP-301 기대, 실제 없음",
+        "clause_no: 2.1 기대, 실제 없음",
+        "답에 \"적색 상자\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K11",
+        "type": "정상",
+        "question": "찍어낸 물건 가장자리에 까끌까끌한 게 일어나요. 얼마나 튀어나오면 금형을 손봐야 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "DP-301",
+          "clause_no": "3.2",
+          "include": [
+            "0.2"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: DP-301 기대, 실제 없음",
+        "clause_no: 3.2 기대, 실제 없음",
+        "답에 \"0.2\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K12",
+        "type": "정상",
+        "question": "부싱 바깥쪽 굵기는 뭘로 재요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "QC-401",
+          "clause_no": "2.2",
+          "include": [
+            "마이크로미터"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: QC-401 기대, 실제 없음",
+        "clause_no: 2.2 기대, 실제 없음",
+        "답에 \"마이크로미터\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "K13",
+        "type": "문서에 없음",
+        "question": "HP-150 프레스는 어느 회사에서 만든 거예요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K14",
+        "type": "문서에 없음",
+        "question": "BR-10 브라켓은 한 개에 몇 그램 나가요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K15",
+        "type": "문서에 없음",
+        "question": "CL-20 선반은 한 대에 얼마 주고 샀어요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K16",
+        "type": "문서에 없음",
+        "question": "야간 근무하면 수당이 얼마나 더 붙어요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    }
+  ]
+}

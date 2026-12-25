@@ -1,0 +1,567 @@
+{
+  "summary": {
+    "ran_at": "2026-12-25T14:55:09.251Z",
+    "llm": "openai:gemini-3.8-flash",
+    "embedding": "offline-hash-512/v2",
+    "passed": 16,
+    "total": 16,
+    "degraded": 0,
+    "verdict": "판정 안 함 (20문항이 아님)",
+    "note": "4묶음으로 나눠 동시에 실행한 뒤 합침"
+  },
+  "results": [
+    {
+      "question": {
+        "id": "K1",
+        "type": "정상",
+        "question": "코일 받았는데 붙어 있는 종이가 찢어져서 글씨가 안 보여요. 이거 누구한테 넘겨요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-101",
+          "clause_no": "2.1",
+          "include": [
+            "자재 담당자"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "자재 담당자에게 넘깁니다.",
+        "citations": [
+          {
+            "doc_no": "WS-101",
+            "title": "작업표준서: 브라켓 프레스 성형",
+            "revision": 3,
+            "effective_date": "2026-06-01",
+            "clause_no": "2.1",
+            "heading": "작업 준비 > 소재 확인",
+            "old_revisions": [],
+            "text": "투입 전에 코일 라벨의 재질과 두께를 확인한다. BR-10의 소재는 SPFH590, 두께 2.6 mm이다. 라벨이 없거나 훼손된 소재는 투입하지 않고 자재 담당자에게 넘긴다.",
+            "score": 0.777
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 9024
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K2",
+        "type": "정상",
+        "question": "브라켓 찍을 때 기름칠은 몇 번 찍고 한 번씩 해 줘요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-101",
+          "clause_no": "3.3",
+          "include": [
+            "50타"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "성형 윤활유는 50타마다 1회 도포합니다.",
+        "citations": [
+          {
+            "doc_no": "WS-101",
+            "title": "작업표준서: 브라켓 프레스 성형",
+            "revision": 3,
+            "effective_date": "2026-06-01",
+            "clause_no": "3.3",
+            "heading": "작업 방법 > 윤활유 도포",
+            "old_revisions": [],
+            "text": "성형 윤활유는 50타마다 1회 도포한다. 도포량이 많으면 세척 공정에서 얼룩이 남으므로 얇고 고르게 바른다.",
+            "score": 0.848
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 6003
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K3",
+        "type": "정상",
+        "question": "볼트 네 개 조일 때 어떤 차례로 돌아가면서 조여야 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-102",
+          "clause_no": "3.1",
+          "include": [
+            "대각선"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "대각선 순서로 체결하며, 1차로 절반 토크까지 조인 뒤 2차로 규정 토크까지 조입니다.",
+        "citations": [
+          {
+            "doc_no": "WS-102",
+            "title": "작업표준서: 볼트 체결",
+            "revision": 2,
+            "effective_date": "2026-09-01",
+            "clause_no": "3.1",
+            "heading": "작업 방법 > 체결 순서",
+            "old_revisions": [
+              1
+            ],
+            "text": "볼트 4개를 대각선 순서로 체결한다. 1차로 절반 토크까지 조인 뒤 2차로 규정 토크까지 조인다.",
+            "score": 0.838
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 5486
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K4",
+        "type": "정상",
+        "question": "제품 씻는 물은 몇 도로 맞춰 놔야 돼요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-103",
+          "clause_no": "2.1",
+          "include": [
+            "55"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "온도는 55 ℃로 유지해야 합니다.",
+        "citations": [
+          {
+            "doc_no": "WS-103",
+            "title": "작업표준서: 세척 및 방청",
+            "revision": 2,
+            "effective_date": "2026-04-15",
+            "clause_no": "2.1",
+            "heading": "세척 > 세척액 조건",
+            "old_revisions": [],
+            "text": "알칼리 세척액의 농도는 5 %, 온도는 55 ℃로 유지한다. 농도는 근무조마다 1회 측정한다.",
+            "score": 0.833
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 6908
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K5",
+        "type": "정상",
+        "question": "씻고 나온 물건은 뜨거운 바람으로 몇 분이나 말려요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-103",
+          "clause_no": "3.1",
+          "include": [
+            "10분"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "10분간",
+        "citations": [
+          {
+            "doc_no": "WS-103",
+            "title": "작업표준서: 세척 및 방청",
+            "revision": 2,
+            "effective_date": "2026-04-15",
+            "clause_no": "3.1",
+            "heading": "건조와 방청 > 건조",
+            "old_revisions": [],
+            "text": "세척 후 80 ℃ 열풍으로 10분간 건조한다. 물기가 남은 제품은 방청 공정으로 넘기지 않는다.",
+            "score": 0.79
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 6657
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K6",
+        "type": "정상",
+        "question": "프레스 기계에 들어가는 기름은 얼마나 돌리고 나서 새 걸로 갈아요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-201",
+          "clause_no": "2.1",
+          "include": [
+            "2,000시간"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "2,000시간 가동마다 교체합니다.",
+        "citations": [
+          {
+            "doc_no": "EM-201",
+            "title": "설비매뉴얼: 유압프레스 HP-150",
+            "revision": 2,
+            "effective_date": "2026-05-20",
+            "clause_no": "2.1",
+            "heading": "정기 점검 > 작동유 관리",
+            "old_revisions": [],
+            "text": "작동유 온도는 30-55 ℃를 유지한다. 작동유는 2,000시간 가동마다 교체한다.",
+            "score": 0.849
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 6654
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K7",
+        "type": "정상",
+        "question": "프레스 화면에 E-04라고 떴는데 어디부터 들여다봐야 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-201",
+          "clause_no": "3.1",
+          "include": [
+            "센서"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "위치 센서의 오염과 커넥터 접촉을 확인합니다.",
+        "citations": [
+          {
+            "doc_no": "EM-201",
+            "title": "설비매뉴얼: 유압프레스 HP-150",
+            "revision": 2,
+            "effective_date": "2026-05-20",
+            "clause_no": "3.1",
+            "heading": "알람 조치 > E-04 슬라이드 위치 이상",
+            "old_revisions": [],
+            "text": "위치 센서의 오염과 커넥터 접촉을 확인한다. 청소 후에도 반복되면 설비보전팀에 연락한다.",
+            "score": 0.706
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 7903
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K8",
+        "type": "정상",
+        "question": "선반 날을 새 걸로 갈아 끼웠는데 그다음에 뭘 해야 돼요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-202",
+          "clause_no": "3.2",
+          "include": [
+            "보정값"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "공구 보정값을 다시 입력하고 초품 1개를 측정해야 합니다.",
+        "citations": [
+          {
+            "doc_no": "EM-202",
+            "title": "설비매뉴얼: CNC 선반 CL-20",
+            "revision": 1,
+            "effective_date": "2025-11-10",
+            "clause_no": "3.2",
+            "heading": "공구 관리 > 공구 보정",
+            "old_revisions": [],
+            "text": "인서트를 교환하면 공구 보정값을 다시 입력하고 초품 1개를 측정한다.",
+            "score": 0.84
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 6203
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K9",
+        "type": "정상",
+        "question": "선반에서 깎을 때 뿌리는 물이 모자란다고 경고가 떴어요. 어떻게 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-202",
+          "clause_no": "4.2",
+          "include": [
+            "보충"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "절삭유 탱크를 규정 농도(8 %)로 보충한 뒤 알람을 해제합니다.",
+        "citations": [
+          {
+            "doc_no": "EM-202",
+            "title": "설비매뉴얼: CNC 선반 CL-20",
+            "revision": 1,
+            "effective_date": "2025-11-10",
+            "clause_no": "4.2",
+            "heading": "알람 조치 > AL-31 절삭유 부족",
+            "old_revisions": [],
+            "text": "절삭유 탱크를 규정 농도로 보충한 뒤 알람을 해제한다.",
+            "score": 0.807
+          },
+          {
+            "doc_no": "EM-202",
+            "title": "설비매뉴얼: CNC 선반 CL-20",
+            "revision": 1,
+            "effective_date": "2025-11-10",
+            "clause_no": "2.1",
+            "heading": "일상 점검 > 시작 전 점검",
+            "old_revisions": [],
+            "text": "윤활유 레벨, 척 압력, 절삭유 농도를 확인한다. 척 압력은 1.8 MPa, 절삭유 농도는 8 %가 기준이다.",
+            "score": 0.518
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 18404
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K10",
+        "type": "정상",
+        "question": "일하다가 불량 하나 나왔는데 이거 어디다 따로 담아 놔요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "DP-301",
+          "clause_no": "2.1",
+          "include": [
+            "적색 상자"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "적색 상자에 옮깁니다.",
+        "citations": [
+          {
+            "doc_no": "DP-301",
+            "title": "불량대응절차서",
+            "revision": 4,
+            "effective_date": "2026-08-01",
+            "clause_no": "2.1",
+            "heading": "발견과 격리 > 부적합품 식별",
+            "old_revisions": [],
+            "text": "부적합품을 발견한 작업자는 빨간색 꼬리표를 붙이고 적색 상자에 옮긴다. 꼬리표에는 발견 시각, 라인, 증상을 적는다.",
+            "score": 0.792
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 9083
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K11",
+        "type": "정상",
+        "question": "찍어낸 물건 가장자리에 까끌까끌한 게 일어나요. 얼마나 튀어나오면 금형을 손봐야 해요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "DP-301",
+          "clause_no": "3.2",
+          "include": [
+            "0.2"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "버 높이가 0.2 mm를 넘으면 금형을 연마합니다.",
+        "citations": [
+          {
+            "doc_no": "DP-301",
+            "title": "불량대응절차서",
+            "revision": 4,
+            "effective_date": "2026-08-01",
+            "clause_no": "3.2",
+            "heading": "원인 분석 > 버(burr) 불량 대응",
+            "old_revisions": [],
+            "text": "버가 발생하면 금형 날끝의 마모와 클리어런스를 먼저 확인한다. 버 높이가 0.2 mm를 넘으면 금형을 연마한다.",
+            "score": 0.8
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 10046
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K12",
+        "type": "정상",
+        "question": "부싱 바깥쪽 굵기는 뭘로 재요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "QC-401",
+          "clause_no": "2.2",
+          "include": [
+            "마이크로미터"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "마이크로미터",
+        "citations": [
+          {
+            "doc_no": "QC-401",
+            "title": "검사기준서: 브라켓 및 부싱",
+            "revision": 2,
+            "effective_date": "2026-07-10",
+            "clause_no": "2.2",
+            "heading": "치수 검사 > 부싱 BS-22 치수",
+            "old_revisions": [],
+            "text": "항목 내경, 기준 22.00 mm, 허용차 ±0.02 mm, 측정구 보어 게이지\n항목 외경, 기준 30.00 mm, 허용차 ±0.03 mm, 측정구 마이크로미터",
+            "score": 0.716
+          }
+        ],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 6883
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K13",
+        "type": "문서에 없음",
+        "question": "HP-150 프레스는 어느 회사에서 만든 거예요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 7553
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K14",
+        "type": "문서에 없음",
+        "question": "BR-10 브라켓은 한 개에 몇 그램 나가요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 12340
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K15",
+        "type": "문서에 없음",
+        "question": "CL-20 선반은 한 대에 얼마 주고 샀어요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 4984
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "K16",
+        "type": "문서에 없음",
+        "question": "야간 근무하면 수당이 얼마나 더 붙어요?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "openai:gemini-3.8-flash",
+        "degraded": false,
+        "latency_ms": 6414
+      },
+      "reasons": []
+    }
+  ]
+}

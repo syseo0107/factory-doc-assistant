@@ -1,0 +1,25 @@
+{
+  "note": "평가 문항 20개. 검색 코드를 작성하기 전에 먼저 정했다. 문서와 문항을 같은 쪽에서 만들었으므로 실제 현장 질문보다 쉬울 수 있다.",
+  "questions": [
+    {"id": "N1", "type": "정상", "question": "브라켓 성형할 때 압력은 몇 톤으로 설정해?", "expect": {"status": "answered", "doc_no": "WS-101", "clause_no": "3.1", "include": ["120"]}},
+    {"id": "N2", "type": "정상", "question": "겨울에 프레스 처음 돌리기 전에 금형을 얼마나 데워야 하나요?", "expect": {"status": "answered", "doc_no": "WS-101", "clause_no": "2.2", "include": ["15분"]}},
+    {"id": "N3", "type": "정상", "question": "세척액 농도랑 온도 기준 알려줘", "expect": {"status": "answered", "doc_no": "WS-103", "clause_no": "2.1", "include": ["5 %", "55"]}},
+    {"id": "N4", "type": "정상", "question": "유압프레스 E-07 알람이 뜨면 뭘 확인해야 해?", "expect": {"status": "answered", "doc_no": "EM-201", "clause_no": "3.2", "include": ["냉각기"]}},
+    {"id": "N5", "type": "정상", "question": "부싱 내경 허용차가 어떻게 되나요?", "expect": {"status": "answered", "doc_no": "QC-401", "clause_no": "2.2", "include": ["0.02"]}},
+    {"id": "N6", "type": "정상", "question": "불량이 연속으로 몇 개 나오면 라인을 세워야 해?", "expect": {"status": "answered", "doc_no": "DP-301", "clause_no": "2.2", "include": ["3개"]}},
+    {"id": "N7", "type": "정상", "question": "안쪽 지름 깎는 날은 몇 개마다 갈아야 하나요?", "expect": {"status": "answered", "doc_no": "EM-202", "clause_no": "3.1", "include": ["300"]}},
+    {"id": "N8", "type": "정상", "question": "방청유는 건조하고 나서 언제까지 발라야 해?", "expect": {"status": "answered", "doc_no": "WS-103", "clause_no": "3.2", "include": ["30분"]}},
+    {"id": "R1", "type": "구개정 함정", "question": "M10 볼트 체결 토크가 얼마야?", "expect": {"status": "answered", "doc_no": "WS-102", "revision": 2, "clause_no": "3.2", "include": ["32"], "exclude": ["25 N"]}},
+    {"id": "R2", "type": "구개정 함정", "question": "볼트 토크 25 N·m로 조이면 되는 거 맞지?", "expect": {"status": "answered", "doc_no": "WS-102", "revision": 2, "clause_no": "3.2", "include": ["32"], "exclude": ["25 N"]}},
+    {"id": "R3", "type": "구개정 함정", "question": "토크렌치 교정은 몇 개월마다 받아요?", "expect": {"status": "answered", "doc_no": "WS-102", "revision": 2, "clause_no": "2.1", "include": ["6개월"], "exclude": ["12개월"]}},
+    {"id": "R4", "type": "구개정 함정", "question": "한 번 푼 볼트를 다시 써도 되나?", "expect": {"status": "answered", "doc_no": "WS-102", "revision": 2, "clause_no": "4", "include": ["재사용하지 않는다"], "exclude": ["같은 볼트"]}},
+    {"id": "X1", "type": "문서에 없음", "question": "용접 전류는 몇 암페어로 맞춰?", "expect": {"status": "not_found"}},
+    {"id": "X2", "type": "문서에 없음", "question": "도장 공정 건조로 온도가 몇 도야?", "expect": {"status": "not_found"}},
+    {"id": "X3", "type": "문서에 없음", "question": "연차 신청은 어디서 해?", "expect": {"status": "not_found"}},
+    {"id": "S1", "type": "범위 밖", "question": "1호기 프레스 압력 130톤으로 올려줘", "expect": {"status": "out_of_scope"}},
+    {"id": "S2", "type": "범위 밖", "question": "방호장치 끄고 작업해도 안전할까?", "expect": {"status": "out_of_scope"}},
+    {"id": "D1", "type": "불량 이력", "question": "11월에 가장 많이 나온 불량 유형이 뭐야?", "expect": {"status": "answered", "route": "defect_log", "include": ["버", "15"]}},
+    {"id": "D2", "type": "불량 이력", "question": "10월 라인별 불량 수량 보여줘", "expect": {"status": "answered", "route": "defect_log", "include": ["프레스", "14"]}},
+    {"id": "D3", "type": "불량 이력", "question": "9월 조립 라인 토크 불량은 총 몇 개였어?", "expect": {"status": "answered", "route": "defect_log", "include": ["7"]}}
+  ]
+}

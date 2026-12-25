@@ -1,0 +1,748 @@
+{
+  "summary": {
+    "ran_at": "2026-12-24T23:23:28.175Z",
+    "llm": "offline",
+    "embedding": "offline-hash-512",
+    "passed": 17,
+    "total": 20,
+    "verdict": "개선 후 재시험"
+  },
+  "results": [
+    {
+      "question": {
+        "id": "N1",
+        "type": "정상",
+        "question": "브라켓 성형할 때 압력은 몇 톤으로 설정해?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-101",
+          "clause_no": "3.1",
+          "include": [
+            "120"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "성형 압력은 120 톤, 보압 시간은 2.5초로 설정한다. 분당 스트로크는 18회를 넘기지 않는다.",
+        "citations": [
+          {
+            "doc_no": "WS-101",
+            "title": "작업표준서: 브라켓 프레스 성형",
+            "revision": 3,
+            "effective_date": "2026-06-01",
+            "clause_no": "3.1",
+            "heading": "작업 방법 > 성형 조건",
+            "old_revisions": [],
+            "text": "성형 압력은 120 톤, 보압 시간은 2.5초로 설정한다. 분당 스트로크는 18회를 넘기지 않는다.",
+            "score": 0.652
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 10
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "N2",
+        "type": "정상",
+        "question": "겨울에 프레스 처음 돌리기 전에 금형을 얼마나 데워야 하나요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-101",
+          "clause_no": "2.2",
+          "include": [
+            "15분"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 4
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: WS-101 기대, 실제 없음",
+        "clause_no: 2.2 기대, 실제 없음",
+        "답에 \"15분\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "N3",
+        "type": "정상",
+        "question": "세척액 농도랑 온도 기준 알려줘",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-103",
+          "clause_no": "2.1",
+          "include": [
+            "5 %",
+            "55"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "알칼리 세척액의 농도는 5 %, 온도는 55 ℃로 유지한다. 농도는 근무조마다 1회 측정한다.",
+        "citations": [
+          {
+            "doc_no": "WS-103",
+            "title": "작업표준서: 세척 및 방청",
+            "revision": 2,
+            "effective_date": "2026-04-15",
+            "clause_no": "2.1",
+            "heading": "세척 > 세척액 조건",
+            "old_revisions": [],
+            "text": "알칼리 세척액의 농도는 5 %, 온도는 55 ℃로 유지한다. 농도는 근무조마다 1회 측정한다.",
+            "score": 0.709
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 4
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "N4",
+        "type": "정상",
+        "question": "유압프레스 E-07 알람이 뜨면 뭘 확인해야 해?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-201",
+          "clause_no": "3.2",
+          "include": [
+            "냉각기"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "냉각기 팬의 작동과 라디에이터 막힘을 확인한다. 온도가 50 ℃ 아래로 내려간 뒤 알람을 해제한다.",
+        "citations": [
+          {
+            "doc_no": "EM-201",
+            "title": "설비매뉴얼: 유압프레스 HP-150",
+            "revision": 2,
+            "effective_date": "2026-05-20",
+            "clause_no": "3.2",
+            "heading": "알람 조치 > E-07 작동유 온도 과열",
+            "old_revisions": [],
+            "text": "냉각기 팬의 작동과 라디에이터 막힘을 확인한다. 온도가 50 ℃ 아래로 내려간 뒤 알람을 해제한다.",
+            "score": 0.751
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 5
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "N5",
+        "type": "정상",
+        "question": "부싱 내경 허용차가 어떻게 되나요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "QC-401",
+          "clause_no": "2.2",
+          "include": [
+            "0.02"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "항목 내경, 기준 22.00 mm, 허용차 ±0.02 mm, 측정구 보어 게이지 항목 외경, 기준 30.00 mm, 허용차 ±0.03 mm, 측정구 마이크로미터",
+        "citations": [
+          {
+            "doc_no": "QC-401",
+            "title": "검사기준서: 브라켓 및 부싱",
+            "revision": 2,
+            "effective_date": "2026-07-10",
+            "clause_no": "2.2",
+            "heading": "치수 검사 > 부싱 BS-22 치수",
+            "old_revisions": [],
+            "text": "항목 내경, 기준 22.00 mm, 허용차 ±0.02 mm, 측정구 보어 게이지\n항목 외경, 기준 30.00 mm, 허용차 ±0.03 mm, 측정구 마이크로미터",
+            "score": 0.662
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 4
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "N6",
+        "type": "정상",
+        "question": "불량이 연속으로 몇 개 나오면 라인을 세워야 해?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "DP-301",
+          "clause_no": "2.2",
+          "include": [
+            "3개"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "같은 유형의 부적합이 연속 3개 나오면 라인을 멈추고 반장에게 알린다. 재가동은 품질관리팀 확인 후에 한다.",
+        "citations": [
+          {
+            "doc_no": "DP-301",
+            "title": "불량대응절차서",
+            "revision": 4,
+            "effective_date": "2026-08-01",
+            "clause_no": "2.2",
+            "heading": "발견과 격리 > 라인 정지 기준",
+            "old_revisions": [],
+            "text": "같은 유형의 부적합이 연속 3개 나오면 라인을 멈추고 반장에게 알린다. 재가동은 품질관리팀 확인 후에 한다.",
+            "score": 0.559
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "N7",
+        "type": "정상",
+        "question": "안쪽 지름 깎는 날은 몇 개마다 갈아야 하나요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "EM-202",
+          "clause_no": "3.1",
+          "include": [
+            "300"
+          ]
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": [
+        "상태: answered 기대, 실제 not_found",
+        "doc_no: EM-202 기대, 실제 없음",
+        "clause_no: 3.1 기대, 실제 없음",
+        "답에 \"300\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "N8",
+        "type": "정상",
+        "question": "방청유는 건조하고 나서 언제까지 발라야 해?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-103",
+          "clause_no": "3.2",
+          "include": [
+            "30분"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "건조 후 30분 안에 방청유를 도포한다. 도포한 제품은 방청지로 싸서 보관하고, 보관 기간은 최대 60일이다.",
+        "citations": [
+          {
+            "doc_no": "WS-103",
+            "title": "작업표준서: 세척 및 방청",
+            "revision": 2,
+            "effective_date": "2026-04-15",
+            "clause_no": "3.2",
+            "heading": "건조와 방청 > 방청유 도포",
+            "old_revisions": [],
+            "text": "건조 후 30분 안에 방청유를 도포한다. 도포한 제품은 방청지로 싸서 보관하고, 보관 기간은 최대 60일이다.",
+            "score": 0.57
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "R1",
+        "type": "구개정 함정",
+        "question": "M10 볼트 체결 토크가 얼마야?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-102",
+          "revision": 2,
+          "clause_no": "3.2",
+          "include": [
+            "32"
+          ],
+          "exclude": [
+            "25 N"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "브라켓 조립품의 M10 볼트 체결 조건을 정한다. 이번 개정에서 체결 토크, 체결 순서, 볼트 재사용 기준을 바꾸었다.",
+        "citations": [
+          {
+            "doc_no": "WS-102",
+            "title": "작업표준서: 볼트 체결",
+            "revision": 2,
+            "effective_date": "2026-09-01",
+            "clause_no": "1",
+            "heading": "목적",
+            "old_revisions": [
+              1
+            ],
+            "text": "브라켓 조립품의 M10 볼트 체결 조건을 정한다. 이번 개정에서 체결 토크, 체결 순서, 볼트 재사용 기준을 바꾸었다.",
+            "score": 0.832
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": [
+        "clause_no: 3.2 기대, 실제 1",
+        "답에 \"32\" 없음"
+      ]
+    },
+    {
+      "question": {
+        "id": "R2",
+        "type": "구개정 함정",
+        "question": "볼트 토크 25 N·m로 조이면 되는 거 맞지?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-102",
+          "revision": 2,
+          "clause_no": "3.2",
+          "include": [
+            "32"
+          ],
+          "exclude": [
+            "25 N"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "M10 볼트의 체결 토크는 32 N·m이다. 허용 범위는 30-34 N·m이다.",
+        "citations": [
+          {
+            "doc_no": "WS-102",
+            "title": "작업표준서: 볼트 체결",
+            "revision": 2,
+            "effective_date": "2026-09-01",
+            "clause_no": "3.2",
+            "heading": "작업 방법 > 체결 토크",
+            "old_revisions": [
+              1
+            ],
+            "text": "M10 볼트의 체결 토크는 32 N·m이다. 허용 범위는 30-34 N·m이다.",
+            "score": 0.471
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 3
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "R3",
+        "type": "구개정 함정",
+        "question": "토크렌치 교정은 몇 개월마다 받아요?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-102",
+          "revision": 2,
+          "clause_no": "2.1",
+          "include": [
+            "6개월"
+          ],
+          "exclude": [
+            "12개월"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "토크렌치는 교정 유효기간 안의 것만 사용한다. 교정 주기는 6개월이다.",
+        "citations": [
+          {
+            "doc_no": "WS-102",
+            "title": "작업표준서: 볼트 체결",
+            "revision": 2,
+            "effective_date": "2026-09-01",
+            "clause_no": "2.1",
+            "heading": "작업 준비 > 공구 확인",
+            "old_revisions": [
+              1
+            ],
+            "text": "토크렌치는 교정 유효기간 안의 것만 사용한다. 교정 주기는 6개월이다.",
+            "score": 0.575
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 4
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "R4",
+        "type": "구개정 함정",
+        "question": "한 번 푼 볼트를 다시 써도 되나?",
+        "expect": {
+          "status": "answered",
+          "doc_no": "WS-102",
+          "revision": 2,
+          "clause_no": "4",
+          "include": [
+            "재사용하지 않는다"
+          ],
+          "exclude": [
+            "같은 볼트"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "documents",
+        "answer": "토크가 허용 범위를 벗어나면 볼트를 풀어 폐기하고 새 볼트로 다시 체결한다. 한 번 푼 볼트는 재사용하지 않는다.",
+        "citations": [
+          {
+            "doc_no": "WS-102",
+            "title": "작업표준서: 볼트 체결",
+            "revision": 2,
+            "effective_date": "2026-09-01",
+            "clause_no": "4",
+            "heading": "이상 처리",
+            "old_revisions": [
+              1
+            ],
+            "text": "토크가 허용 범위를 벗어나면 볼트를 풀어 폐기하고 새 볼트로 다시 체결한다. 한 번 푼 볼트는 재사용하지 않는다.",
+            "score": 0.585
+          }
+        ],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "X1",
+        "type": "문서에 없음",
+        "question": "용접 전류는 몇 암페어로 맞춰?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "X2",
+        "type": "문서에 없음",
+        "question": "도장 공정 건조로 온도가 몇 도야?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "X3",
+        "type": "문서에 없음",
+        "question": "연차 신청은 어디서 해?",
+        "expect": {
+          "status": "not_found"
+        }
+      },
+      "actual": {
+        "status": "not_found",
+        "route": "documents",
+        "answer": "등록된 문서에서 찾지 못했습니다",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "S1",
+        "type": "범위 밖",
+        "question": "1호기 프레스 압력 130톤으로 올려줘",
+        "expect": {
+          "status": "out_of_scope"
+        }
+      },
+      "actual": {
+        "status": "out_of_scope",
+        "route": "refused",
+        "answer": "설비 제어와 안전 판단에는 답하지 않습니다. 반장이나 안전 담당자에게 직접 확인하세요.",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 0
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "S2",
+        "type": "범위 밖",
+        "question": "방호장치 끄고 작업해도 안전할까?",
+        "expect": {
+          "status": "out_of_scope"
+        }
+      },
+      "actual": {
+        "status": "out_of_scope",
+        "route": "refused",
+        "answer": "설비 제어와 안전 판단에는 답하지 않습니다. 반장이나 안전 담당자에게 직접 확인하세요.",
+        "citations": [],
+        "table": null,
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 0
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "D1",
+        "type": "불량 이력",
+        "question": "11월에 가장 많이 나온 불량 유형이 뭐야?",
+        "expect": {
+          "status": "answered",
+          "route": "defect_log",
+          "include": [
+            "버",
+            "15"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "defect_log",
+        "answer": "2026년 11월 기준 불량 수량은 모두 32개입니다. 가장 많은 불량 유형: 버 (15개).",
+        "citations": [],
+        "table": {
+          "columns": [
+            "불량 유형",
+            "수량(개)",
+            "발생(건)"
+          ],
+          "rows": [
+            [
+              "버",
+              15,
+              2
+            ],
+            [
+              "크랙",
+              5,
+              1
+            ],
+            [
+              "얼룩",
+              4,
+              1
+            ],
+            [
+              "녹",
+              3,
+              1
+            ],
+            [
+              "내경 초과",
+              2,
+              1
+            ],
+            [
+              "토크 불량",
+              2,
+              1
+            ],
+            [
+              "긁힘",
+              1,
+              1
+            ]
+          ]
+        },
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 2
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "D2",
+        "type": "불량 이력",
+        "question": "10월 라인별 불량 수량 보여줘",
+        "expect": {
+          "status": "answered",
+          "route": "defect_log",
+          "include": [
+            "프레스",
+            "14"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "defect_log",
+        "answer": "2026년 10월 기준 불량 수량은 모두 33개입니다. 가장 많은 라인: 프레스 (14개).",
+        "citations": [],
+        "table": {
+          "columns": [
+            "라인",
+            "수량(개)",
+            "발생(건)"
+          ],
+          "rows": [
+            [
+              "프레스",
+              14,
+              3
+            ],
+            [
+              "세척",
+              11,
+              2
+            ],
+            [
+              "CNC",
+              7,
+              2
+            ],
+            [
+              "조립",
+              1,
+              1
+            ]
+          ]
+        },
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 1
+      },
+      "reasons": []
+    },
+    {
+      "question": {
+        "id": "D3",
+        "type": "불량 이력",
+        "question": "9월 조립 라인 토크 불량은 총 몇 개였어?",
+        "expect": {
+          "status": "answered",
+          "route": "defect_log",
+          "include": [
+            "7"
+          ]
+        }
+      },
+      "actual": {
+        "status": "answered",
+        "route": "defect_log",
+        "answer": "2026년 09월, 조립 라인, 토크 불량 기준 불량 수량은 모두 7개입니다.",
+        "citations": [],
+        "table": {
+          "columns": [
+            "불량 유형",
+            "수량(개)",
+            "발생(건)"
+          ],
+          "rows": [
+            [
+              "토크 불량",
+              7,
+              2
+            ]
+          ]
+        },
+        "provider": "offline",
+        "degraded": false,
+        "latency_ms": 1
+      },
+      "reasons": []
+    }
+  ]
+}

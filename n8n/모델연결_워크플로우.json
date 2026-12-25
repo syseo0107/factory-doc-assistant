@@ -1,0 +1,137 @@
+{
+  "name": "제조 문서 도우미 - 모델 연결",
+  "nodes": [
+    {
+      "id": "factory-llm-0",
+      "name": "요청 받기",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "factory-llm/v1/chat/completions",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "factory-llm-v1"
+    },
+    {
+      "id": "factory-llm-1",
+      "name": "Gemini 형식으로",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// 프로젝트가 보낸 OpenAI 형식 요청을 Gemini 형식으로 바꾼다.\nconst messages = $json.body?.messages ?? [];\nconst pick = (role) => messages.filter((m) => m.role === role).map((m) => m.content).join('\\n\\n');\nconst system = pick('system');\nconst user = pick('user');\nif (!user) throw new Error('user 메시지가 없습니다');\n\nreturn [{\n  json: {\n    request: {\n      ...(system && { systemInstruction: { parts: [{ text: system }] } }),\n      contents: [{ role: 'user', parts: [{ text: user }] }],\n      generationConfig: { maxOutputTokens: $json.body.max_tokens ?? 4096 },\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "factory-llm-2",
+      "name": "Gemini 호출",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "factory-llm-3",
+      "name": "OpenAI 형식으로",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Gemini 응답을 OpenAI 형식으로 되돌린다. 글이 없으면 오류로 끝내 프로젝트가 원문 발췌로 넘어가게 한다.\nconst candidate = $json.candidates?.[0];\nconst text = (candidate?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('');\nif (!text) throw new Error(`빈 응답 (${candidate?.finishReason ?? '이유 없음'})`);\n\nreturn [{\n  json: {\n    object: 'chat.completion',\n    model: $json.modelVersion ?? 'gemini-3.8-flash',\n    choices: [{ index: 0, message: { role: 'assistant', content: text }, finish_reason: 'stop' }],\n  },\n}];"
+      }
+    },
+    {
+      "id": "factory-llm-4",
+      "name": "답 돌려주기",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "요청 받기": {
+      "main": [
+        [
+          {
+            "node": "Gemini 형식으로",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini 형식으로": {
+      "main": [
+        [
+          {
+            "node": "Gemini 호출",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini 호출": {
+      "main": [
+        [
+          {
+            "node": "OpenAI 형식으로",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI 형식으로": {
+      "main": [
+        [
+          {
+            "node": "답 돌려주기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  }
+}

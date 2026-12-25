@@ -1,0 +1,17 @@
+{
+  "name": "factory-doc-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "factory-doc": "dist/index.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test dist/grade.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "7.1.2"
+  }
+}
