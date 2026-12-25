@@ -49,7 +49,7 @@ export function Demo() {
       <main>
         <section className="recorded" id="examples" aria-labelledby="recorded-title">
           <h2 id="recorded-title">예시 질문 눌러 보기</h2>
-          <p className="about">Gemini를 연결해 실제로 실행했을 때 저장한 결과를 그대로 보여 줍니다.</p>
+          <p className="about">Gemini를 연결해 실제로 실행했을 때 저장한 결과를 그대로 보여 줍니다. 지금 Gemini를 부르지 않으므로 API 키가 필요 없습니다.</p>
           {GROUPS.map((group) => (
             <div className="group" key={group}>
               <h3>{group}</h3>
