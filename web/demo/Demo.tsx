@@ -108,7 +108,7 @@ export function Demo() {
                   <ul>
                     {data.recorded.filter((r) => r.group === group).map((r) => (
                       <li key={r.id}>
-                        <button type="button" aria-pressed={shown.recorded === r} onClick={() => show(open(r))}>{r.question}</button>
+                        <button className="bubble" type="button" aria-pressed={shown.recorded === r} onClick={() => show(open(r))}>{r.question}</button>
                       </li>
                     ))}
                   </ul>
@@ -172,8 +172,8 @@ export function Demo() {
           {shown.others && shown.others.length > 0 && <Others key={asked} clauses={shown.others} />}
           {shown.recorded && <Origin recorded={shown.recorded} />}
           <div className="onward">
-            <button type="button" onClick={() => { setMode("examples"); show(open(next)); }}>
-              <span>{shown.recorded ? "다음 예시" : "AI가 답한 예시"}</span>
+            <p id="next-label">{shown.recorded ? "다음 예시" : "AI가 답한 예시"}</p>
+            <button className="bubble" id="next" type="button" aria-labelledby="next-label next" onClick={() => { setMode("examples"); show(open(next)); }}>
               {next.question}
             </button>
             <a href="#questions" onClick={(event) => {
