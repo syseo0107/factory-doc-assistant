@@ -214,3 +214,8 @@ export function ask(data: DemoData, question: string, today: string): DemoAnswer
   if (!best) return { ...result, status: "not_found", answer: NOT_FOUND };
   return { ...result, answer: extract(question, best.text), citations: [best] };
 }
+
+/** 첫 조항 다음으로 가까운 조항. 화면에서 "다른 조항"으로만 보여 주고 답에는 쓰지 않는다. */
+export function related(data: DemoData, question: string, today: string): DemoAnswer["citations"] {
+  return route(question) === "documents" ? search(data, question, today).slice(1, 4) : [];
+}
