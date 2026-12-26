@@ -60,7 +60,12 @@ summary { display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer
 .onward .bubble { --fill: var(--ground); font-weight: 600; }
 .onward a { display: none; }
 
+#top:focus { outline: none; }
+.to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; color: #fff; background: var(--ink); border: 2px solid var(--paper); border-radius: 50%; cursor: pointer; }
+.to-top:hover { background: #2e434e; }
+
 @media (max-width: 860px) {
+  .page { padding-bottom: 80px; } /* 맨 아래 글을 버튼이 가리지 않게 */
   .page { padding-top: 24px; }
   main { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
   .onward a { display: inline-block; margin-top: 16px; padding: 10px 0; font-weight: 600; }
