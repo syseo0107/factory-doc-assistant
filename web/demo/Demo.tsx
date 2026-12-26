@@ -84,7 +84,7 @@ export function Demo() {
   return (
     <div className="page">
       <header>
-        <h1>제조 현장 문서 도우미</h1>
+        <h1 id="top" tabIndex={-1}>제조 현장 문서 도우미</h1>
         <p className="lead">평소 쓰는 말로 물으면 공장 문서에서 답과 근거 조항을 찾아 줍니다.</p>
         <p className="demo-notice">
           가상 회사와 가상 문서로 만든 체험판이며, 실제 공장에서 쓴 적은 없습니다. <a href={REPOSITORY}>GitHub에서 코드 보기</a>
@@ -185,7 +185,34 @@ export function Demo() {
       </main>
 
       <footer>문서와 값은 모두 지어낸 것입니다. 실제 작업에 쓰지 마세요.</footer>
+      <ToTop />
     </div>
+  );
+}
+
+/** 조금 내려가면 오른쪽 아래에 나타나는 버튼. 누르면 맨 위로 간다. */
+function ToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(scrollY > 200);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+  if (!visible) return null;
+  return (
+    <button
+      className="to-top"
+      type="button"
+      aria-label="맨 위로"
+      onClick={() => {
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("top")?.focus({ preventScroll: true });
+        scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+      }}
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
   );
 }
 
