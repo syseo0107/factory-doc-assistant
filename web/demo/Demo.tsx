@@ -13,11 +13,11 @@ const koreanDate = (date: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: 
 
 /** 예시마다 눈여겨볼 동작. 묶음 이름은 scripts/export_demo.py와 같아야 한다. */
 const POINTS: Record<string, string> = {
-  "현장 말투로 묻기": "평소 쓰는 말로 물어도 문서에서 답을 찾습니다.",
-  "옛 개정의 값으로 묻기": "옛 기준값으로 물으면 최신 개정의 값으로 바로잡습니다.",
-  "지난 불량 세기": "불량 기록을 집계해 답합니다.",
-  "문서에 없는 것 묻기": "문서에 없으면 지어내지 않고 없다고 답합니다.",
-  "사람이 판단할 일 묻기": "설비 조작과 안전 판단은 담당자에게 넘깁니다.",
+  "현장 말투로 묻기": "일상적으로 쓰는 말로 질문",
+  "옛 개정의 값으로 묻기": "옛 기준값을 최신 개정의 값으로 정정",
+  "지난 불량 세기": "불량 기록 집계",
+  "문서에 없는 것 묻기": "문서에 없으면 없다고 답변",
+  "사람이 판단할 일 묻기": "설비 조작과 안전 판단은 담당자 확인",
 };
 const SAMPLES = ["세척액 농도 기준", "E-07 알람 조치", "외관 검사 조도", "라인별 불량 건수"];
 const DOCUMENTS = [...new Map(data.documents.map((d) => [d.doc_no, d.title]))];
@@ -63,7 +63,7 @@ export function Demo() {
 
   function find(text: string) {
     if (text.length < 2) {
-      setError("두 글자 이상 적어 주세요.");
+      setError("두 글자 이상 입력");
       input.current?.focus();
       return;
     }
@@ -85,9 +85,9 @@ export function Demo() {
     <div className="page">
       <header>
         <h1 id="top" tabIndex={-1}>제조 현장 문서 도우미</h1>
-        <p className="lead">평소 쓰는 말로 물으면 공장 문서에서 답과 근거 조항을 찾아 줍니다.</p>
+        <p className="lead">공장 문서에서 답과 근거 조항을 찾습니다.</p>
         <p className="demo-notice">
-          가상 회사와 가상 문서로 만든 체험판이며, 실제 공장에서 쓴 적은 없습니다. <a href={REPOSITORY}>GitHub에서 코드 보기</a>
+          <a href={REPOSITORY}>GitHub 코드</a>
         </p>
       </header>
 
@@ -101,7 +101,7 @@ export function Demo() {
 
           {mode === "examples" ? (
             <section aria-label="예시 질문">
-              <p className="about">누르면 Gemini로 실행해 저장해 둔 답이 나옵니다.</p>
+              <p className="about">Gemini로 실행해 저장한 답</p>
               {GROUPS.map((group) => (
                 <div className="group" key={group}>
                   <h2>{group}</h2>
@@ -118,7 +118,7 @@ export function Demo() {
           ) : (
             <section aria-label="직접 찾기">
               <form onSubmit={onSubmit} noValidate>
-                <label htmlFor="question">문서에 쓰인 낱말로 찾아보세요</label>
+                <label htmlFor="question">문서에 쓰인 낱말</label>
                 <div className="ask">
                   <input
                     ref={input}
@@ -155,10 +155,10 @@ export function Demo() {
                 ))}
               </ul>
               <p className="about" id="limits">
-                여기서는 AI 없이 문서 검색만 합니다. 평소 말로 쓴 시험 질문은 16개 중 4개만 맞혔습니다. 입력한 내용은 이 브라우저 밖으로 보내지 않습니다.
+                AI 없이 문서만 검색. 일상적으로 쓰는 말로 질문하면 정답은 16개 중 4개. 입력 내용은 외부로 전송하지 않음.
               </p>
               <details>
-                <summary>찾을 수 있는 문서 {DOCUMENTS.length}종</summary>
+                <summary>예시 문서 {DOCUMENTS.length}종</summary>
                 <ul>{DOCUMENTS.map(([no, title]) => <li key={no}>{title} <span>{no}</span></li>)}</ul>
               </details>
             </section>
@@ -179,12 +179,11 @@ export function Demo() {
             <a href="#questions" onClick={(event) => {
               event.preventDefault();
               document.getElementById("questions")?.scrollIntoView();
-            }}>질문 고르는 곳으로</a>
+            }}>질문 목록</a>
           </div>
         </section>
       </main>
 
-      <footer>문서와 값은 모두 지어낸 것입니다. 실제 작업에 쓰지 마세요.</footer>
       <ToTop />
     </div>
   );
@@ -219,14 +218,14 @@ function ToTop() {
 /** 답을 읽기 전에 알아야 할 한 줄: 예시는 볼 점, 직접 찾기는 틀릴 수 있다는 안내. */
 function Point({ shown: { recorded, answer } }: { shown: Shown }) {
   if (recorded) return <p className="point">{POINTS[recorded.group]}</p>;
-  if (answer.citations.length > 0) return <p className="point">낱말이 가장 많이 겹친 조항입니다. 질문과 맞는 내용인지 확인하세요.</p>;
-  return <p className="point">AI 없이 이 브라우저에서 찾은 결과입니다.</p>;
+  if (answer.citations.length > 0) return <p className="point">낱말이 가장 많이 겹친 조항. 질문과 맞는지 확인 필요.</p>;
+  return <p className="point">AI 없이 찾은 결과</p>;
 }
 
 function Others({ clauses }: { clauses: DemoAnswer["citations"] }) {
   return (
     <details className="others">
-      <summary>찾던 내용이 아니면 다른 조항 {clauses.length}개 보기</summary>
+      <summary>다른 조항 {clauses.length}개</summary>
       <ul>
         {clauses.map((c) => (
           <li key={`${c.doc_no}-${c.clause_no}`}>
@@ -245,15 +244,15 @@ function Origin({ recorded }: { recorded: Recorded }) {
   const { answer } = recorded;
   const detail =
     answer.route === "refused"
-      ? "규칙이 먼저 걸러 AI에 묻지 않았습니다."
+      ? "AI 없이 규칙으로 답변."
       : answer.route === "defect_log"
-        ? "집계 기능은 Gemini가 고르고, 수치는 프로그램이 계산했습니다."
+        ? "집계 기능 선택은 Gemini, 계산은 프로그램."
         : answer.status === "not_found"
-          ? "Gemini를 연결해 찾았지만 문서에 답이 없었습니다."
-          : "지금 새로 만든 답이 아닙니다.";
+          ? "Gemini 연결, 문서에 답 없음."
+          : "저장된 답.";
   return (
     <p className="origin">
-      {koreanDate(new Date(recorded.ran_at))}에 실행해 저장한 결과입니다. {detail}{" "}
+      {koreanDate(new Date(recorded.ran_at))} 실행. {detail}{" "}
       <a href={`${REPOSITORY}/blob/main/eval/results/${recorded.run}.md`}>평가 기록 {recorded.id}</a>
     </p>
   );

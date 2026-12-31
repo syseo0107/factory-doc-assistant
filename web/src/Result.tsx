@@ -12,7 +12,7 @@ export function Result({ question, answer }: { question: string; answer: Answer 
       <h2 className="asked">{question}</h2>
       <p className="answer"><Values text={answer.answer} /></p>
       {answer.status === "not_found" && (
-        <p className="hint">문서에 쓰인 낱말이나 문서번호, 알람 코드로 다시 물어보세요. 그래도 없으면 담당 부서에 확인하세요.</p>
+        <p className="hint">문서에 쓰인 낱말, 문서번호, 알람 코드로 다시 질문. 그래도 없으면 담당 부서에 확인.</p>
       )}
       {answer.table && answer.table.rows.length > 0 && <DefectTable table={answer.table} />}
       {answer.citations.map((citation) => (
@@ -41,7 +41,7 @@ function Source({ citation: c }: { citation: Citation }) {
         {c.text.split("\n").map((line) => <p key={line}><Values text={line} /></p>)}
       </div>
       {c.old_revisions.length > 0 && (
-        <p className="old">이전 개정 {c.old_revisions.join(", ")}은 검색에서 뺐습니다. 현장에 남은 출력본이 있으면 개정 번호를 확인하세요.</p>
+        <p className="old">이전 개정 {c.old_revisions.join(", ")}은 검색 제외. 현장 출력본은 개정 번호 확인.</p>
       )}
     </section>
   );
@@ -63,9 +63,9 @@ function DefectTable({ table }: { table: NonNullable<Answer["table"]> }) {
 }
 
 function Footnote({ answer }: { answer: Answer }) {
-  if (answer.route === "defect_log") return <p className="footnote">불량 이력 표에서 집계한 값입니다.</p>;
+  if (answer.route === "defect_log") return <p className="footnote">불량 이력 표에서 집계</p>;
   if (answer.status !== "answered") return null;
-  if (answer.degraded) return <p className="footnote">AI 답변을 쓰지 못해 조항 원문을 그대로 옮겼습니다.</p>;
-  if (answer.provider === "offline") return <p className="footnote">AI 없이 조항 원문을 그대로 옮긴 답입니다.</p>;
-  return <p className="footnote">AI({answer.provider.split(":").pop()})가 위 조항만 보고 쓴 답입니다. 작업 전에 조항 원문을 확인하세요.</p>;
+  if (answer.degraded) return <p className="footnote">AI 답변 실패. 조항 원문 그대로.</p>;
+  if (answer.provider === "offline") return <p className="footnote">AI 없이 조항 원문 그대로</p>;
+  return <p className="footnote">AI({answer.provider.split(":").pop()})가 위 조항만 보고 쓴 답. 작업 전 원문 확인.</p>;
 }
