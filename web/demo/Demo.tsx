@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { Answer } from "../src/api";
 import { Result, Values } from "../src/Result";
 import json from "./data.json";
+import { guide, type Step } from "./guide";
 import { ask, type DemoAnswer, type DemoData, related } from "./search";
 
 const REPOSITORY = "https://github.com/syseo0107/factory-doc-assistant";
@@ -22,6 +23,21 @@ const POINTS: Record<string, string> = {
 const SAMPLES = ["세척액 농도 기준", "E-07 알람 조치", "외관 검사 조도", "라인별 불량 건수"];
 const DOCUMENTS = [...new Map(data.documents.map((d) => [d.doc_no, d.title]))];
 
+const has = (selector: string, text: string) => () => [...document.querySelectorAll(selector)].find((e) => e.textContent!.includes(text));
+const find1 = (selector: string) => () => document.querySelector(selector);
+/** 따라 하기 순서 */
+const STEPS: Step[] = [
+  { at: has(".group .bubble", "E-04"), say: "E-04 질문을 누르세요", why: "프레스에 알람이 떴을 때의 질문입니다.",
+    see: find1(".shown .source"), up: true, got: "답과 근거 조항", gotWhy: "답 아래에 문서번호, 개정, 조항 원문이 나옵니다." },
+  { at: has(".group .bubble", "볼트 토크 25"), say: "볼트 토크 질문을 누르세요", why: "옛 기준값 25로 묻습니다.",
+    see: find1(".shown .answer"), got: "최신 기준값으로 정정", gotWhy: "25가 아니라 32라고 답합니다." },
+  { at: has(".group .bubble", "어느 회사"), say: "‘어느 회사’ 질문을 누르세요", why: "문서에 없는 내용을 묻습니다.",
+    see: find1(".shown .answer"), got: "없으면 없다고 답변", gotWhy: "문서에서 찾지 못했다고 알립니다." },
+  { at: has(".switch label", "직접 찾기"), say: "‘직접 찾기’를 누르세요", why: "낱말로 문서를 찾는 화면입니다." },
+  { at: has(".samples button", "E-07"), say: "‘E-07 알람 조치’를 누르세요", why: "직접 입력해도 됩니다.",
+    see: find1(".shown .source"), up: true, got: "문서에서 찾은 조항", gotWhy: "AI 없이 낱말이 가장 많이 겹친 조항을 보여 줍니다." },
+];
+
 type Shown = { question: string; answer: Answer; recorded?: Recorded; others?: DemoAnswer["citations"] };
 const open = (recorded: Recorded): Shown => ({ question: recorded.question, answer: recorded.answer, recorded });
 /** 주소 끝의 #R2 같은 번호로 예시를 바로 연다. 직접 입력한 질문은 주소에 남기지 않는다. */
@@ -35,6 +51,19 @@ export function Demo() {
   const [asked, setAsked] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLElement>(null);
+  const go = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => guide(STEPS, {
+    go: go.current!,
+    reset: () => {
+      setMode("examples");
+      setQuestion("");
+      setError("");
+      setShown(open(data.recorded[0]!));
+    },
+    auto: !location.hash, // 특정 예시를 연 주소에서는 가리지 않는다
+    bottom: () => (innerWidth <= 860 ? 76 : 0), // 맨 위로 버튼 자리
+  }), []);
 
   useEffect(() => {
     const onBack = () => {
@@ -87,6 +116,7 @@ export function Demo() {
         <h1 id="top" tabIndex={-1}>제조 현장 문서 도우미</h1>
         <p className="lead">공장 문서에서 답과 근거 조항을 찾습니다.</p>
         <p className="demo-notice">
+          <button className="go" type="button" ref={go}>따라 해 보기</button>
           <a href={REPOSITORY}>GitHub 코드</a>
         </p>
       </header>
